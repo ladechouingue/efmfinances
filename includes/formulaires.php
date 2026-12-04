@@ -47,6 +47,15 @@ function efm_formulaires() {
     $credits['autre_credit'] = ['textarea', 'Autre crédit (précisez la nature et le montant)', false];
 
     return [
+        'contact' => [
+            'titre' => 'Message de contact',
+            'sections' => [
+                'Message' => ['nom' => ['text', 'Nom', true]] + $contact + [
+                    'besoin' => ['text', 'Besoin', false],
+                    'projet' => ['textarea', 'Votre projet', false],
+                ],
+            ],
+        ],
         'particulier' => [
             'titre' => 'Projet commercial particulier',
             'sections' => [

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: EFM Finances - Accueil
  * Description: Accueil, formulaires de demande et menu « Demandes ». Aucune page n'est modifiée tant qu'un modèle EFM n'est pas choisi.
- * Version: 1.4.0
+ * Version: 1.5.0
  */
 if (!defined('ABSPATH')) exit;
 
@@ -12,6 +12,7 @@ require __DIR__ . '/includes/demandes.php';
 add_filter('theme_page_templates', function ($templates) {
     $templates['efm-accueil'] = 'EFM Accueil';
     foreach (efm_formulaires() as $type => $form) {
+        if ($type === 'contact') continue; // formulaire intégré à l'accueil
         $templates['efm-form-' . $type] = 'EFM Formulaire : ' . $form['titre'];
     }
     return $templates;
