@@ -91,28 +91,25 @@ html{scroll-behavior:smooth}
 <section id="pourquoi" style="background:#5d0e0f;color:#fff;padding:80px 24px"><div style="max-width:1120px;margin:0 auto;"><h2 style="margin:0 0 32px;font-size:34px;line-height:1.2;">Pourquoi nous choisir</h2><div style="display:flex;flex-wrap:wrap;gap:32px"><div style="flex:1 1 260px;border-top:3px solid #f3c9b5;padding-top:20px"><h3 style="margin:0 0 8px;font-size:21px">Respect des délais</h3><p style="margin:0;line-height:1.6;color:#f5e6e6">Un suivi de votre dossier à chaque étape.</p></div><div style="flex:1 1 260px;border-top:3px solid #f3c9b5;padding-top:20px"><h3 style="margin:0 0 8px;font-size:21px">Une équipe engagée</h3><p style="margin:0;line-height:1.6;color:#f5e6e6">Des experts qui vous accompagnent dans la recherche de financement.</p></div><div style="flex:1 1 260px;border-top:3px solid #f3c9b5;padding-top:20px"><h3 style="margin:0 0 8px;font-size:21px">Disponible 24h/24</h3><p style="margin:0;line-height:1.6;color:#f5e6e6">Une plateforme en ligne pour entrepreneurs et investisseurs.</p></div></div></div></section>
 
 <section id="faq" style="padding:72px 24px;background:#fff"><div style="max-width:800px;margin:0 auto"><h2 style="margin:0 0 24px;font-size:34px">Questions fréquentes</h2><details style="border-bottom:1px solid #e4d6d6;padding:16px 0"><summary style="cursor:pointer;font-weight:700;min-height:28px">01 · Y a-t-il des frais de dossier ?</summary><p style="line-height:1.6">Non : 0F de frais de dossier.</p></details><details style="border-bottom:1px solid #e4d6d6;padding:16px 0"><summary style="cursor:pointer;font-weight:700;min-height:28px">02 · Comment se déroule une demande ?</summary><p style="line-height:1.6">En 8 étapes, de la soumission du dossier à la mise en place des fonds.</p></details><details style="border-bottom:1px solid #e4d6d6;padding:16px 0"><summary style="cursor:pointer;font-weight:700;min-height:28px">03 · Que se passe-t-il après l’envoi du dossier ?</summary><p style="line-height:1.6">Vous recevez un accusé de réception avec les termes et conditions à signer.</p></details></div></section>
-<section id="simulateur" style="background:#2a0607;color:#fff;padding:72px 24px"><div style="max-width:640px;margin:0 auto">
-<h2 style="margin:0 0 20px;font-size:34px;line-height:1.2;font-weight:800;color:#fff">Simulez votre prêt</h2>
-<div style="background:#fff;color:#2a1516;border-radius:16px;padding:20px">
-<label for="sim-m" style="display:block;font-size:15px;font-weight:700;line-height:1.5;margin:0 0 6px">Montant (F)</label><input id="sim-m" type="number" inputmode="numeric" min="1" value="10000000" style="box-sizing:border-box;width:100%;min-height:48px;margin:0 0 16px;padding:8px 12px;border:1px solid #cbb9b6;border-radius:10px;font:inherit;background:#fff;color:#2a1516">
-<label for="sim-d" style="display:block;font-size:15px;font-weight:700;line-height:1.5;margin:0 0 6px">Durée : <span id="sim-dv">60</span> mois</label><input id="sim-d" type="range" min="6" max="240" step="6" value="60" style="width:100%;min-height:44px;margin:0 0 16px;accent-color:#5d0e0f">
-<label for="sim-t" style="display:block;font-size:15px;font-weight:700;line-height:1.5;margin:0 0 6px">Taux annuel (%)</label><input id="sim-t" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Saisissez un taux" style="box-sizing:border-box;width:100%;min-height:48px;margin:0 0 16px;padding:8px 12px;border:1px solid #cbb9b6;border-radius:10px;font:inherit;background:#fff;color:#2a1516">
-<div style="background:#f6efec;border-radius:12px;padding:16px;text-align:center" aria-live="polite"><div style="font-size:15px;line-height:1.5">Mensualité indicative</div><div id="sim-r" style="font-size:34px;line-height:1.3;font-weight:800;color:#5d0e0f">—</div><div id="sim-s" style="font-size:14px;line-height:1.5"></div></div>
-<p style="margin:12px 0 16px;font-size:13px;line-height:1.5;color:#6d5a5a">Estimation hors frais et assurance. Elle ne constitue pas une offre de prêt.</p>
-<a href="#recherche" style="display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;background:#5d0e0f;color:#fff;font-weight:700;text-decoration:none">Faire une demande</a>
-</div></div></section>
+<section id="simulateur" style="background:#f3eaea;padding:72px 24px"><div style="max-width:720px;margin:0 auto;border-radius:20px;padding:28px;background:#2a0607;color:#fff">
+<h2 style="margin:0 0 16px;font-size:28px;line-height:1.2;font-weight:800;color:#fff">Simulez vos honoraires</h2>
+<label for="sim-a" style="display:block;line-height:1.5">Montant recherché : <strong id="sim-al" style="display:block;font-size:26px;line-height:1.4;color:#f3c9b5">50 millions de F</strong></label>
+<input id="sim-a" type="range" min="5" max="1500" step="5" value="50" style="width:100%;min-height:44px;accent-color:#f3c9b5">
+<p style="margin:12px 0 0;line-height:1.5">Taux : <strong id="sim-tx">10 %</strong></p>
+<p id="sim-h" aria-live="polite" style="margin:4px 0;font-size:34px;line-height:1.3;font-weight:800;color:#f3c9b5">5 000 000 F</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#f5e6e6">Estimation indicative : taux de la tranche appliqué au montant total.</p>
+</div></section>
 <script>
 (function(){
-var g=function(i){return document.getElementById(i)};
-function f(n){return Math.round(n).toLocaleString('fr-FR')+' F'}
+var i=document.getElementById('sim-a');
+function taux(a){return a<=50?10:a<=100?8:a<=200?7:a<=500?5:a<1000?3:1}
 function calc(){
-var m=parseFloat(g('sim-m').value),n=+g('sim-d').value,t=parseFloat(g('sim-t').value);
-g('sim-dv').textContent=n;
-if(!(m>0)||!(t>=0&&t<=100)){g('sim-r').textContent='—';g('sim-s').textContent=!(m>0)?'Entrez un montant.':'Entrez un taux pour voir le résultat.';return;}
-var i=t/1200,x=i===0?m/n:m*i/(1-Math.pow(1+i,-n));
-g('sim-r').textContent=f(x);g('sim-s').textContent='Total remboursé : '+f(x*n);
+var a=+i.value,t=taux(a);
+document.getElementById('sim-al').textContent=a.toLocaleString('fr-FR')+' millions de F';
+document.getElementById('sim-tx').textContent=t+' %';
+document.getElementById('sim-h').textContent=(a*t*10000).toLocaleString('fr-FR')+' F';
 }
-['sim-m','sim-d','sim-t'].forEach(function(k){g(k).addEventListener('input',calc)});calc();
+i.addEventListener('input',calc);calc();
 })();
 </script>
 <section id="contact" style="background:#f3eaea;padding:72px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
