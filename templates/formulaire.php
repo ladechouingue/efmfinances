@@ -28,6 +28,9 @@ body.efm-page{margin:0;background:#f6efec;font-family:Manrope,system-ui,sans-ser
 #efmf input[type=file]{border-style:dashed}
 #efmf button{width:100%;min-height:54px;border:0;border-radius:12px;background:#5d0e0f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 #efmf button:disabled{opacity:.6}
+#efmf label.accord{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0}
+#efmf label.accord input{width:24px;height:24px;min-height:0;flex:none;accent-color:#5d0e0f}
+#efmf label.accord a{color:#5d0e0f;text-decoration:underline}
 #efmf .piege{position:absolute;left:-9999px}
 #efmf .etat{margin:12px 0;font-weight:700}
 #efmf .etat.erreur{color:#a30000}
@@ -69,6 +72,7 @@ body.efm-page{margin:0;background:#f6efec;font-family:Manrope,system-ui,sans-ser
     <?php endforeach; ?>
   </section>
 <?php endforeach; ?>
+  <section><label class="accord"><input type="checkbox" name="accepte" required> <span>J’accepte les <a href="<?php echo esc_url(home_url('/conditions-generales-dutilisation/')); ?>" target="_blank" rel="noopener">conditions générales d’utilisation</a> et la <a href="<?php echo esc_url(home_url('/politique-de-confidentialite/')); ?>" target="_blank" rel="noopener">politique de confidentialité</a>. *</span></label></section>
   <input class="piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
   <progress value="0" max="1" hidden></progress>
   <p class="etat" role="status"></p>
@@ -98,8 +102,8 @@ f.addEventListener('submit',async function(e){
   e.preventDefault();btn.disabled=true;
   try{
     var champs={};
-    f.querySelectorAll('input:not([type=file]):not(.piege),select,textarea').forEach(function(i){champs[i.name]=i.value;});
-    if(!dossier){dire('Préparation du dossier…');dossier=await appel('demande',{type:f.dataset.type,champs:champs,site_web:f.site_web.value},true);}
+    f.querySelectorAll('input:not([type=file]):not([type=checkbox]):not(.piege),select,textarea').forEach(function(i){champs[i.name]=i.value;});
+    if(!dossier){dire('Préparation du dossier…');dossier=await appel('demande',{type:f.dataset.type,champs:champs,accepte:f.accepte.checked,site_web:f.site_web.value},true);}
     var docs=Array.prototype.filter.call(f.querySelectorAll('input[type=file]'),function(i){return i.files.length;});
     barre.hidden=false;barre.max=docs.length||1;
     for(var n=0;n<docs.length;n++){

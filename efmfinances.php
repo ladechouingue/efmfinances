@@ -2,7 +2,7 @@
 /**
  * Plugin Name: EFM Finances - Accueil
  * Description: Accueil, formulaires de demande et menu « Demandes ». Aucune page n'est modifiée tant qu'un modèle EFM n'est pas choisi.
- * Version: 1.1.0
+ * Version: 1.2.0
  */
 if (!defined('ABSPATH')) exit;
 

@@ -2,6 +2,7 @@
 if (!defined('ABSPATH')) exit;
 
 const EFM_TAILLE_MAX = 20971520; // 20 Mo par fichier
+const EFM_ALERTE = 'demande@efmfinances.com';
 
 function efm_statuts() {
     return ['nouveau' => 'Nouveau', 'en-cours' => 'En cours', 'traite' => 'Traité'];
@@ -89,6 +90,8 @@ function efm_creer(WP_REST_Request $r) {
     $champs = efm_champs($type);
     if (!$champs) return efm_erreur('Formulaire inconnu.');
 
+    if ($r->get_param('accepte') !== true) return efm_erreur('Veuillez accepter les conditions pour continuer.');
+
     $recus = (array) $r->get_param('champs');
     $donnees = [];
     foreach ($champs as $nom => $c) {
@@ -110,6 +113,7 @@ function efm_creer(WP_REST_Request $r) {
     update_post_meta($id, '_efm_jeton', wp_hash_password($jeton));
     update_post_meta($id, '_efm_dossier', wp_generate_password(32, false));
     update_post_meta($id, '_efm_fichiers', []);
+    update_post_meta($id, '_efm_accord', current_time('mysql'));
     set_transient($cle, $essais + 1, HOUR_IN_SECONDS);
     return ['id' => $id, 'jeton' => $jeton];
 }
@@ -169,7 +173,24 @@ function efm_valider(WP_REST_Request $r) {
     update_post_meta($post->ID, '_efm_ref', $ref);
     update_post_meta($post->ID, '_efm_statut', 'nouveau');
     delete_post_meta($post->ID, '_efm_jeton');
+    efm_alerter($post->ID, $ref);
     return ['reference' => $ref];
+}
+
+/* Alerte à l'équipe. Les documents ne sont jamais joints. */
+function efm_alerter($id, $ref) {
+    $forms = efm_formulaires();
+    $type = get_post_meta($id, '_efm_type', true);
+    $d = (array) get_post_meta($id, '_efm_donnees', true);
+    $texte = "Nouvelle demande reçue sur le site.\n\n"
+        . 'Dossier : ' . $ref . "\n"
+        . 'Formulaire : ' . $forms[$type]['titre'] . "\n"
+        . 'Nom : ' . $d['nom'] . "\n"
+        . 'Téléphone : ' . $d['telephone'] . "\n"
+        . 'E-mail : ' . $d['email'] . "\n\n"
+        . "Connectez-vous à l'administration, puis ouvrez le menu « Demandes ».\n";
+    $envoye = wp_mail(EFM_ALERTE, 'Nouvelle demande ' . $ref, $texte);
+    update_post_meta($id, '_efm_alerte', $envoye ? 'envoyee' : 'echec');
 }
 
 /* ---------- Administration ---------- */
@@ -201,6 +222,10 @@ add_action('add_meta_boxes_efm_demande', function () {
 function efm_boite_dossier($post) {
     $d = (array) get_post_meta($post->ID, '_efm_donnees', true);
     $liste = (array) get_post_meta($post->ID, '_efm_fichiers', true);
+    $accord = get_post_meta($post->ID, '_efm_accord', true);
+    $alerte = get_post_meta($post->ID, '_efm_alerte', true);
+    if ($accord) echo '<p>Conditions acceptées le ' . esc_html($accord) . '.</p>';
+    if ($alerte === 'echec') echo '<p><strong>L’alerte e-mail n’a pas pu être envoyée.</strong></p>';
     echo '<table class="widefat striped">';
     foreach (efm_champs(get_post_meta($post->ID, '_efm_type', true)) as $nom => $c) {
         echo '<tr><th style="width:45%">' . esc_html($c[1]) . '</th><td>';
